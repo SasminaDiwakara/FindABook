@@ -16,19 +16,19 @@ class footerContent extends HTMLElement{
             '                <div class="col-md-2 mb-4">\n' +
             '                    <h5>Quick Links</h5>\n' +
             '                    <ul class="list-unstyled">\n' +
-            '                        <li class="mb-2"><a href="/">Home</a></li>\n' +
-            '                        <li class="mb-2"><a href="/catalog">Catalog</a></li>\n' +
-            '                        <li class="mb-2"><a href="/categories">Categories</a></li>\n' +
+            '                        <li class="mb-2"><a href="#">Home</a></li>\n' +
+            '                        <li class="mb-2"><a href="#">Catalog</a></li>\n' +
+            '                        <li class="mb-2"><a href="#">Categories</a></li>\n' +
             '                        <li class="mb-2"><a href="#contact">Contact</a></li>\n' +
             '                    </ul>\n' +
             '                </div>\n' +
             '                <div class="col-md-3 mb-4">\n' +
             '                    <h5>Categories</h5>\n' +
             '                    <ul class="list-unstyled">\n' +
-            '                        <li class="mb-2"><a href="/fiction">Fiction</a></li>\n' +
-            '                        <li class="mb-2"><a href="/self-help">Self-Help</a></li>\n' +
-            '                        <li class="mb-2"><a href="/business">Business</a></li>\n' +
-            '                        <li class="mb-2"><a href="/technology">Technology</a></li>\n' +
+            '                        <li class="mb-2"><a href="#">Fiction</a></li>\n' +
+            '                        <li class="mb-2"><a href="#">Self-Help</a></li>\n' +
+            '                        <li class="mb-2"><a href="#">Business</a></li>\n' +
+            '                        <li class="mb-2"><a href="#">Technology</a></li>\n' +
             '                    </ul>\n' +
             '                </div>\n' +
             '                <div class="col-md-3 mb-4">\n' +
@@ -46,9 +46,9 @@ class footerContent extends HTMLElement{
             '            <div class="footer-bottom">\n' +
             '                <p>&copy; 2026 FindABook. All rights reserved.</p>\n' +
             '                <div class="footer-links">\n' +
-            '                    <a href="/privacy">Privacy Policy</a>\n' +
-            '                    <a href="/terms">Terms of Service</a>\n' +
-            '                    <a href="/cookies">Cookie Policy</a>\n' +
+            '                    <a href="#">Privacy Policy</a>\n' +
+            '                    <a href="#">Terms of Service</a>\n' +
+            '                    <a href="#">Cookie Policy</a>\n' +
             '                </div>\n' +
             '            </div>\n' +
             '        </div>';

@@ -191,17 +191,17 @@ async function loadCategories() {
         }
 
         const data = await res.json();
-        // Adjust array key according to your API response format
+
         const categories = Array.isArray(data) ? data : (data.categories || data.data || []);
 
-        // Clean up any existing Owl Carousel instance safely
+
         if ($(container).hasClass('owl-loaded')) {
             $(container).trigger('destroy.owl.carousel');
             $(container).removeClass('owl-loaded owl-drag');
             $(container).find('.owl-stage-outer').children().unwrap();
         }
 
-        // Render Cards
+
         container.innerHTML = categories.map(cat => {
             const iconName = cat.icon || 'book-open';
             const count = cat.bookCount || cat.count || 0;
@@ -220,10 +220,10 @@ async function loadCategories() {
             `;
         }).join('');
 
-        // Re-initialize Feather Icons
+
         if (window.feather) feather.replace();
 
-        // Re-initialize Owl Carousel
+
         $(container).owlCarousel({
             loop: categories.length > 4,
             margin: 20,

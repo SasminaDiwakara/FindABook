@@ -186,7 +186,7 @@ async function removeItem(pid) {
 
 async function updateItemQty(pid, change) {
 
-    // console.log("okay")
+    // console.log("ok")
 
     const item = cartItems.find(i => i.pid == pid);
     if (!item) {

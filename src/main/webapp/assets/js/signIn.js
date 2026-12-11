@@ -60,11 +60,6 @@ async function signIn() {
     }
 }
 
-// On page load, check for a saved "remember me" cookie and prefill the
-// email field (and re-check the box) so a returning user doesn't have
-// to retype their email. Uses the existing GET /users/loadCookies
-// endpoint, which already reads and decodes the remember_me cookie
-// server-side.
 async function prefillRememberedUser() {
     try {
         const response = await fetch("api/users/loadCookies");
@@ -79,7 +74,7 @@ async function prefillRememberedUser() {
             if (remember) remember.checked = true;
         }
     } catch (e) {
-        // Non-fatal — just skip prefilling if this fails.
+
         console.log("Could not load remembered user:", e.message);
     }
 }

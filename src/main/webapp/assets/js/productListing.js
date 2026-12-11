@@ -33,9 +33,6 @@ window.addEventListener("load", async () => {
     }
 });
 
-/* =========================================================
-   COMMON HELPERS
-   ========================================================= */
 
 function escapeHtml(text) {
     if (!text) return "";
@@ -182,9 +179,6 @@ function openManagementModal(id) {
     return bootstrap.Modal.getOrCreateInstance(el);
 }
 
-/* =========================================================
-   RICH TEXT EDITOR
-   ========================================================= */
 
 function initializeProductEditor() {
     if (editor1) {
@@ -298,9 +292,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-/* =========================================================
-   STATS & DASHBOARD
-   ========================================================= */
 
 async function loadTotalUsers() {
     try {
@@ -343,9 +334,6 @@ function updateDashboardStats() {
     if (revenueElement) revenueElement.textContent = "Rs" + totalRevenue.toFixed(2);
 }
 
-/* =========================================================
-   CATEGORIES
-   ========================================================= */
 
 async function getCategories() {
     try {
@@ -497,9 +485,6 @@ async function addNewCategory() {
     }
 }
 
-/* =========================================================
-   AUTHORS
-   ========================================================= */
 
 async function getAuthor() {
     try {
@@ -548,7 +533,6 @@ function renderAuthorsTable(authors) {
     }
 
     tbody.innerHTML = filtered.map(author => {
-        // Use backend aggregated bookCount directly or fallback to frontend check
         const bookCount = author.bookCount ?? adminProducts.filter(book =>
             String(book.authorId ?? book.authorID ?? book.author ?? "") === String(author.id)
         ).length;
@@ -651,10 +635,6 @@ async function addNewAuthor() {
     }
 }
 
-/* =========================================================
-   PRODUCTS
-   ========================================================= */
-
 async function loadAllProducts() {
     try {
         const response = await fetch("api/products/search?limit=100");
@@ -671,7 +651,6 @@ async function loadAllProducts() {
         renderProductsTable(products);
         renderStockTable(products);
 
-        // Re-render category/author tables so counts update dynamically
         renderCategoriesTable(adminCategories);
         renderAuthorsTable(adminAuthors);
 
@@ -1187,13 +1166,10 @@ async function loadAllOrders() {
 
         console.log("Orders array:", orders);
 
-        // Keep complete orders for Orders page/dashboard
         adminOrders = orders;
 
-        // Dashboard: latest 3
         renderLatestOrders(orders);
 
-        // Orders page: all orders
         if (typeof renderOrdersTable === "function") {
             renderOrdersTable(orders);
         }
@@ -1274,12 +1250,7 @@ function renderLatestOrders(orders) {
         return;
     }
 
-    /*
-     * Sort newest first.
-     *
-     * If your API already returns newest first,
-     * this still works correctly.
-     */
+
     const latestOrders = [...orders]
         .sort((a, b) => {
 
@@ -1324,10 +1295,7 @@ function renderLatestOrders(orders) {
             "Guest";
 
 
-        /*
-         * Your API may use different names depending
-         * on the DTO.
-         */
+
         const bookCount =
             order.itemCount ??
             order.itemsCount ??
@@ -1439,7 +1407,6 @@ function renderLatestOrders(orders) {
 }
 
 function renderOrdersTable(orders) {
-    // Falls back to direct tbody selection if outer wrapper selector fails
     const tbody = document.querySelector("#ordersSection table.admin-table tbody")
         || document.querySelector("table.admin-table tbody")
         || document.getElementById("adminOrdersTableBody");
@@ -1458,13 +1425,12 @@ function renderOrdersTable(orders) {
         return;
     }
 
-    // Display the most recent 10 orders first
     const recentOrders = [...orders].reverse().slice(0, 10);
 
     tbody.innerHTML = recentOrders.map(order => {
         const orderId = order.id || order.orderId || "—";
 
-        // Handle customer name
+
         const customer = order.userName
             || order.customerName
             || (order.user && (order.user.name || order.user.email))
@@ -1475,14 +1441,14 @@ function renderOrdersTable(orders) {
 
         const totalAmount = Number(order.total || order.totalAmount || order.price || 0);
 
-        // Handle nested status object vs raw string
+
         const rawStatus = typeof order.status === 'object' && order.status !== null
             ? (order.status.value || order.status.name || "Pending")
             : (order.status || "Pending");
 
         const statusStr = String(rawStatus);
 
-        // Handle date string
+
         const rawDate = order.createdAt || order.date || order.orderDate;
         const dateStr = rawDate ? new Date(rawDate).toLocaleDateString() : "—";
 

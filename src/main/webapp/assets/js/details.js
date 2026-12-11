@@ -207,13 +207,13 @@ async function authenticateBuy() {
 
                 // completeBuy(data);
 
-                // Payment completed. It can be a successful failure.
+
                 payhere.onCompleted = function onCompleted(orderId) {
                     // console.log(orderId);
                     completeBuy(data);
                 };
 
-                // Payment window closed
+
                 payhere.onDismissed = function onDismissed() {
                     console.log("Payment dismissed");
                 };
